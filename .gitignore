@@ -1,0 +1,14 @@
+# NetBeans / Ant build output
+build/
+dist/
+nbproject/private/
+
+# Compiled classes
+*.class
+
+# Local DB credentials (never commit)
+db.properties
+
+# OS files
+.DS_Store
+Thumbs.db

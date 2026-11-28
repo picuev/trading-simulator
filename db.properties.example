@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/trading_simulator
+db.user=root
+db.password=root
