@@ -9,6 +9,7 @@ import trading.util.PasswordUtil;
 import trading.market.PriceObserver;
 import trading.dao.*;
 import trading.exception.*;
+import trading.market.MarketSimulator;
 import trading.model.*;
 
 
@@ -241,13 +242,13 @@ public class TradingFacadeImpl implements TradingFacade {
 
     @Override
     public void agregarObservador(PriceObserver observador) {
-        // Punto 10: MarketSimulator.getInstancia().agregarObservador(observador);
+        MarketSimulator.getInstancia().agregarObservador(observador);
     }
 
     @Override
     public void eliminarObservador(PriceObserver observador) {
-        // Punto 10: MarketSimulator.getInstancia().eliminarObservador(observador);
-    }
+        MarketSimulator.getInstancia().eliminarObservador(observador);
+     }
 
     // =====================================================================
     //  CALCULOS TEMPORALES
