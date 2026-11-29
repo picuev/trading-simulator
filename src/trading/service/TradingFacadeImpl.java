@@ -73,6 +73,15 @@ public class TradingFacadeImpl implements TradingFacade {
     // =====================================================================
 
     @Override
+    public User obtenerUsuario(int idUsuario) {
+        try {
+            return userDAO.buscarPorId(idUsuario);
+        } catch (SQLException e) {
+            throw new RuntimeException("Error de base de datos: " + e.getMessage(), e);
+        }
+    }
+    
+    @Override
     public List<Stock> obtenerAcciones() {
         try {
             return tradingDAO.listarAcciones();

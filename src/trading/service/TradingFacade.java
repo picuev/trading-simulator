@@ -28,7 +28,9 @@ public interface TradingFacade {
             throws ValidationException;
 
     // ---------- Mercado ----------
-
+    /** Vuelve a leer el usuario de la BD (por ejemplo, para ver su saldo actualizado). */
+    User obtenerUsuario(int idUsuario);
+    
     /** Las 20 acciones con su precio actual. */
     List<Stock> obtenerAcciones();
 
