@@ -56,7 +56,7 @@ public class MainFrame extends JFrame {
         contenedor.add(crearMarcador("Mercado", "Integrante 2"), MERCADO);          // Integrante 2
         contenedor.add(crearMarcador("Comprar / Vender", "Integrante 3"), ORDEN);   // Integrante 3
         contenedor.add(crearMarcador("Portafolio", "Integrante 4"), PORTAFOLIO);    // Integrante 4
-        contenedor.add(crearMarcador("Historial", "Integrante 5"), HISTORIAL);      // Integrante 5
+        contenedor.add(new HistorialPanel(this), HISTORIAL);   // Integrante 5
         add(contenedor, BorderLayout.CENTER);
 
         // ---- Menu (solo visible con sesion iniciada) ----
