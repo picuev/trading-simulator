@@ -52,8 +52,8 @@ public class MainFrame extends JFrame {
         // ---- Pantallas ----
         // Cada integrante reemplaza SU linea por su panel, por ejemplo:
         //   contenedor.add(new MercadoPanel(this), MERCADO);
-        contenedor.add(crearLoginTemporal(), LOGIN);                              // Integrante 2
-        contenedor.add(crearMarcador("Mercado", "Integrante 2"), MERCADO);          // Integrante 2
+        contenedor.add(new LoginPanel(this), LOGIN);                              // Integrante 2
+        contenedor.add(new MercadoPanel(this), MERCADO);                          // Integrante 2
         contenedor.add(crearMarcador("Comprar / Vender", "Integrante 3"), ORDEN);   // Integrante 3
         contenedor.add(crearMarcador("Portafolio", "Integrante 4"), PORTAFOLIO);    // Integrante 4
         contenedor.add(new HistorialPanel(this), HISTORIAL);   // Integrante 5
@@ -153,34 +153,9 @@ public class MainFrame extends JFrame {
         return panel;
     }
 
-    // Login de prueba: entra con el usuario demo para poder probar la navegacion
-    private JPanel crearLoginTemporal() {
-        JPanel caja = new JPanel();
-        caja.setLayout(new BoxLayout(caja, BoxLayout.Y_AXIS));
-        caja.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-
-        JLabel texto = new JLabel("<html><center>Pantalla: Login / Registro<br>"
-                + "Pendiente: Integrante 2</center></html>", SwingConstants.CENTER);
-        texto.setFont(texto.getFont().deriveFont(Font.PLAIN, 20f));
-        JButton entrarDemo = new JButton("Entrar como demo_basic (prueba)");
-        entrarDemo.addActionListener(e -> {
-            try {
-                iniciarSesion(facade.iniciarSesion("demo_basic", "demo123"));
-            } catch (Exception ex) {
-                JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            }
-        });
-        caja.add(texto);
-        caja.add(entrarDemo);
-
-        JPanel panel = new JPanel(new GridBagLayout());
-        panel.add(caja);
-        return panel;
-    }
-    
-        // Punto de inicio de la aplicacion: abre la ventana principal
+    // Punto de inicio de la aplicacion: abre la ventana principal
     public static void main(String[] args) {
         javax.swing.SwingUtilities.invokeLater(() -> new MainFrame().setVisible(true));
     }
-    
+
 }
