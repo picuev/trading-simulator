@@ -55,7 +55,7 @@ public class MainFrame extends JFrame {
         contenedor.add(new LoginPanel(this), LOGIN);                              // Integrante 2
         contenedor.add(new MercadoPanel(this), MERCADO);                          // Integrante 2
         contenedor.add(crearMarcador("Comprar / Vender", "Integrante 3"), ORDEN);   // Integrante 3
-        contenedor.add(crearMarcador("Portafolio", "Integrante 4"), PORTAFOLIO);    // Integrante 4
+        contenedor.add(new PortafolioPanel(this), PORTAFOLIO);    // Integrante 4
         contenedor.add(new HistorialPanel(this), HISTORIAL);   // Integrante 5
         add(contenedor, BorderLayout.CENTER);
 
