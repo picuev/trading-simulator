@@ -161,6 +161,10 @@ public class PortafolioPanel extends JPanel implements PriceObserver {
         etiquetaTotal.setText(dinero(efectivo.add(valorInvertido)));
     }
     private String dinero(BigDecimal valor) {
-        return "$" + valor.setScale(2, RoundingMode.HALF_UP).toPlainString();
+    BigDecimal redondeado = valor.setScale(2, RoundingMode.HALF_UP);
+    if (redondeado.signum() < 0) {
+        return "-$" + redondeado.abs().toPlainString();
     }
+    return "$" + redondeado.toPlainString();
+}
 }
