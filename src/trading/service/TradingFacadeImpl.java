@@ -11,6 +11,13 @@ import trading.dao.*;
 import trading.exception.*;
 import trading.market.MarketSimulator;
 import trading.model.*;
+import trading.patterns.decorator.BaseTradeCost;
+import trading.patterns.decorator.CommissionDecorator;
+import trading.patterns.decorator.TaxDecorator;
+import trading.patterns.decorator.TradeCost;
+import trading.patterns.strategy.BasicCommission;
+import trading.patterns.strategy.CommissionStrategy;
+import trading.patterns.strategy.PremiumCommission;
 
 
 /**
@@ -132,8 +139,9 @@ public class TradingFacadeImpl implements TradingFacade {
             // 1. Costos
             BigDecimal precio = accion.getPrecioActual();
             BigDecimal monto = redondear(precio.multiply(BigDecimal.valueOf(cantidad)));
-            BigDecimal comision = calcularComision(usuario.getPlanComision(), monto);
-            BigDecimal impuesto = calcularImpuesto(comision);
+            TradeCost costo = costoDe(monto, usuario.getPlanComision());
+            BigDecimal comision = costo.getComision();
+            BigDecimal impuesto = costo.getImpuesto();
             BigDecimal total = monto.add(comision).add(impuesto);
 
             // 2. Validar saldo
@@ -208,8 +216,9 @@ public class TradingFacadeImpl implements TradingFacade {
             // 2. Costos (en la venta se descuentan del monto)
             BigDecimal precio = accion.getPrecioActual();
             BigDecimal monto = redondear(precio.multiply(BigDecimal.valueOf(cantidad)));
-            BigDecimal comision = calcularComision(usuario.getPlanComision(), monto);
-            BigDecimal impuesto = calcularImpuesto(comision);
+            TradeCost costo = costoDe(monto, usuario.getPlanComision());
+            BigDecimal comision = costo.getComision();
+            BigDecimal impuesto = costo.getImpuesto();
             BigDecimal total = monto.subtract(comision).subtract(impuesto);
             if (total.compareTo(BigDecimal.ZERO) < 0) {
                 throw new ValidationException("El monto de la venta no cubre la comisión. Venda más acciones.");
@@ -260,22 +269,18 @@ public class TradingFacadeImpl implements TradingFacade {
      }
 
     // =====================================================================
-    //  CALCULOS TEMPORALES
-    //  Se reemplazan por Strategy (Integrante 5) y Decorator (Integrante 4).
-    //  Las formulas son las del documento del plan.
+    //  COSTOS: Strategy (comision segun el plan) + Decorator (comision e IGV)
     // =====================================================================
 
-    // BASIC: 1% del monto. PREMIUM: $2.00 fijos.
-    private BigDecimal calcularComision(String planComision, BigDecimal monto) {
-        if ("PREMIUM".equals(planComision)) {
-            return new BigDecimal("2.00");
-        }
-        return redondear(monto.multiply(new BigDecimal("0.01")));
+    // Strategy: BASIC cobra 1% del monto; PREMIUM cobra $2.00 fijos.
+    private CommissionStrategy estrategiaPara(String planComision) {
+        return "PREMIUM".equals(planComision) ? new PremiumCommission() : new BasicCommission();
     }
 
-    // IGV: 18% de la comision.
-    private BigDecimal calcularImpuesto(BigDecimal comision) {
-        return redondear(comision.multiply(new BigDecimal("0.18")));
+    // Decorator: base (sin costo) -> + comision de la estrategia -> + IGV 18% de la comision.
+    private TradeCost costoDe(BigDecimal monto, String planComision) {
+        return new TaxDecorator(
+                new CommissionDecorator(new BaseTradeCost(monto), estrategiaPara(planComision)));
     }
 
     // =====================================================================
