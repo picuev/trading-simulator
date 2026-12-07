@@ -100,10 +100,10 @@ Venta:  total = monto − comisión − IGV
 Ejemplo (plan Básico): comprar 10 acciones a $32.40 → monto $324.00 + comisión $3.24 + IGV $0.58 = **$327.82**.
 
 ## Integrantes
-- · Chávez Espinoza, Mein Paul (U24207650)
-- · Becerra Aranda, Fernando Fidel (U24251721)
-- · Cusimayta Evanan, Piero Fernando (U24301038)
-- · Camacho Chavez, Gean Marco Aldhair (U24270479)
-- · Fuentes Yacila, Abraham Joel (U23325248)
+- Chávez Espinoza, Mein Paul (U24207650)
+- Becerra Aranda, Fernando Fidel (U24251721)
+- Cusimayta Evanan, Piero Fernando (U24301038)
+- Camacho Chavez, Gean Marco Aldhair (U24270479)
+- Fuentes Yacila, Abraham Joel (U23325248)
 
 **Curso:** Patrones de Diseño · **Docente:** Roosevelt Vladimir Lopez Uribe · **Grupo:** 3 · **Fecha:** 06/12/2026
